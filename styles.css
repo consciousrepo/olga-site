@@ -1,0 +1,228 @@
+/* Olga Sobkiv — portfolio
+   Design: 1920px-wide stage, elements positioned per Figma.
+   The stage is scaled to fit the viewport width by assets/fit.js. */
+
+:root {
+  --ink: rgba(0, 0, 0, 0.9);
+  --serif: "Times New Roman", Times, serif;
+  --helv: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --arial: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --design-width: 1920px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body { overflow-x: hidden; }
+
+/* ---- scaling frame ---- */
+#frame { width: 100%; overflow: hidden; }
+
+.stage {
+  position: relative;
+  width: var(--design-width);
+  margin: 0 auto;
+  transform-origin: top left;
+  background: #fff;
+}
+
+/* ---- typography helpers ---- */
+.nav {
+  position: absolute;
+  font-family: var(--arial);
+  font-size: 19.818px;
+  line-height: normal;
+  text-transform: uppercase;
+}
+.nav a { color: var(--ink); text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+
+/* image + caption grid items */
+.grid-item {
+  position: absolute;
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+}
+.grid-item img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+.grid-item:hover img { opacity: 0.88; }
+
+.caption {
+  display: block;
+  margin-top: 17px;
+  font-family: var(--helv);
+  font-size: 18.818px;
+  line-height: normal;
+  text-transform: uppercase;
+}
+.caption em {
+  font-family: var(--serif);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: -0.2182px;
+}
+
+/* bio paragraph */
+.bio {
+  position: absolute;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 48px;
+  line-height: 52.8px;
+  text-indent: 170.66px;
+  transform: translateY(-50%);
+}
+.bio em { font-style: italic; }
+
+/* contact / detail rows */
+.detail-label {
+  position: absolute;
+  font-family: var(--helv);
+  font-size: 20.818px;
+  line-height: normal;
+  text-transform: uppercase;
+  transform: translateY(-50%);
+}
+.detail-value {
+  position: absolute;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 48px;
+  line-height: 52.8px;
+  transform: translateY(-50%);
+}
+.detail-value a { color: var(--ink); text-decoration: none; }
+.detail-value a:hover { text-decoration: underline; }
+
+/* CV sections — education / experience / awards */
+.cv-label {
+  position: absolute;
+  font-family: var(--helv);
+  font-size: 20.818px;
+  line-height: normal;
+  text-transform: uppercase;
+  transform: translateY(-50%);
+}
+.cv-value {
+  position: absolute;
+  margin: 0;
+  width: 1200px;
+  font-family: var(--serif);
+  font-size: 48px;
+}
+.cv-value > div { line-height: 52.8px; }
+.cv-value .role { font-style: italic; }
+.cv-value .award {
+  text-decoration: underline;
+  text-underline-position: from-font;
+}
+
+/* ---- project (detail) pages ---- */
+.back {
+  position: absolute;
+  font-family: var(--helv);
+  font-size: 20.818px;
+  line-height: normal;
+  text-transform: uppercase;
+  transform: translateY(-50%);
+}
+.back a { color: var(--ink); text-decoration: none; }
+.back a:hover { text-decoration: underline; }
+
+.project-title {
+  position: absolute;
+  margin: 0;
+  font-family: var(--helv);
+  font-size: 44px;
+  line-height: normal;
+  text-transform: uppercase;
+  transform: translateY(-50%);
+}
+.project-title em {
+  font-family: var(--serif);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: -0.48px;
+}
+
+/* absolute-positioned image figures (size set inline) */
+.figure {
+  position: absolute;
+  overflow: hidden;
+  background: #f2f2f2;
+}
+.figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.figure.shade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* static video poster (does not play without a source URL) */
+.video {
+  position: absolute;
+  overflow: hidden;
+  background: #000;
+}
+.video .poster {
+  position: absolute;
+  display: block;
+  object-fit: cover;
+}
+.video .play {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: 64px;
+  height: 40px;
+  background: rgba(0, 0, 0, 0.9);
+  border-radius: 4px;
+}
+.video .play::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-40%, -50%);
+  border-style: solid;
+  border-width: 7px 0 7px 12px;
+  border-color: transparent transparent transparent #fff;
+}
+
+/* project metadata labels (year / program / university) */
+.meta-label {
+  position: absolute;
+  font-family: var(--arial);
+  font-size: 19.818px;
+  line-height: normal;
+  text-transform: uppercase;
+  transform: translateY(-50%);
+}
+
+/* footer credit */
+.credit {
+  position: absolute;
+  font-family: var(--helv);
+  font-size: 18.818px;
+  line-height: normal;
+  text-transform: uppercase;
+}
+.credit a { color: var(--ink); }
